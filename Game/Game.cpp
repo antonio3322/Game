@@ -23,7 +23,7 @@ void set_сolor(int color) {
     SetConsoleTextAttribute(console, color);
 }
 
-// Музыка
+// музыка
 void stopMusic() {
     mciSendStringA("stop music", NULL, 0, NULL);
     mciSendStringA("close music", NULL, 0, NULL);
@@ -38,16 +38,11 @@ void playMusic(string file) {
     mciSendStringA("play music repeat", NULL, 0, NULL);
 }
 
-// Голос Санса
+// голос Санса
 void playSansVoice() {
     mciSendStringA("stop sansvoice", NULL, 0, NULL);
     mciSendStringA("close sansvoice", NULL, 0, NULL);
-
-    mciSendStringA(
-        "open \"music/talk.mp3\" type mpegvideo alias sansvoice",
-        NULL, 0, NULL
-    );
-
+    mciSendStringA("open \"music/talk.mp3\" type mpegvideo alias sansvoice",NULL, 0, NULL);
     mciSendStringA("play sansvoice", NULL, 0, NULL);
 }
 
@@ -89,12 +84,12 @@ int count_enemy(const vector<Enemy>& enemies) {
 // Рисуем карту
 void map_draw(const vector<string>& map, const Player& player, const vector<Enemy>& enemies) {
     system("cls"); // очищение карты
-    cout << "                    DUNGEON OF THE DEAD\n" ;
+    cout << "                    ПОДВАЛ 7 КОРПУСА\n" ;
     for (int y = 0; y < map.size(); y++) {
         for (int x = 0; x < map[y].size(); x++) {
             bool enemyHere = false;
             for (const Enemy& enemy : enemies) {
-                if (enemy.get_hp() > 0 && enemy.get_x() == x &&enemy.get_y() == y) {
+                if (enemy.get_hp() > 0 && enemy.get_x() == x && enemy.get_y() == y) {
                     set_сolor(12);
                     cout << enemy.getsymbol();
                     set_сolor(7);
@@ -152,19 +147,18 @@ void map_draw(const vector<string>& map, const Player& player, const vector<Enem
     }
 
     cout << "\n============================================================\n";
-    cout << " HP: ";
+    cout << " ЗДОРОВЬЕ: ";
     hpbar(player.get_hp(), player.get_maxhp());
     cout << " " << player.get_hp() << "/" << player.get_maxhp();
-    cout << "\n Level: " << player.get_level();
-    cout << " | EXP: " << player.get_exp()
-        << "/" << player.get_exp_newlevel();
-    cout << " | Gold: " << player.get_gold();
-    cout << " | Damage: " << player.get_damage();
-    cout << "\n Enemies remaining: " << count_enemy(enemies);
-    cout << "\n\n Controls:";
-    cout << "\n WASD / Arrows - Move";
-    cout << "\n E - Interact";
-    cout << "\n Q - Quit";
+    cout << "\n Уровень: " << player.get_level();
+    cout << " | Опыт: " << player.get_exp() << "/" << player.get_exp_newlevel();
+    cout << " | Золото: " << player.get_gold();
+    cout << " | Урон: " << player.get_damage();
+    cout << "\n Осталось врагов: " << count_enemy(enemies);
+    cout << "\n\n Управление:";
+    cout << "\n WASD / стрелки — движение";
+    cout << "\n E — взаимодействие";
+    cout << "\n Q — выход";
     cout << "\n============================================================\n";
 }
 
@@ -173,6 +167,7 @@ bool rast(int x1, int y1, int x2, int y2) {
     return abs(x1 - x2) <= 1 && abs(y1 - y2) <= 1;
 }
 
+// сундук охраняется
 bool chest_zachit(int x, int y, const vector<Enemy>& enemies) {
     for (const Enemy& enemy : enemies) {
         if (enemy.get_hp() <= 0) continue;
@@ -203,14 +198,14 @@ void open_chest(Player& p, vector<string>& map, const vector<Enemy>& enemies) {
                 p.addgold(gold);
                 p.addexp(20);
                 map[y][x] = ' ';
-                cout << "\nYou opened the chest!\n";
-                cout << "You received " << gold << " gold!\n";
-                cout << "You received 20 EXP!\n";
+                cout << "\nВы открыли сундук!\n";
+                cout << "Вы получили " << gold << " золота!\n";
+                cout << "Вы получили 20 опыта!\n";
                 return;
             }
         }
     }
-    cout << "\nThere is nothing nearby to interact with.\n";
+    cout << "\nРядом нет объектов для взаимодействия.\n";
 }
 
 // Магазин
@@ -218,46 +213,46 @@ void shop(Player& player) {
     while (true) {
         system("cls");
         cout << "                                    \n";
-        cout << "             Chop\n";
+        cout << "             МАГАЗИН\n";
         cout << "                                    \n";
-        cout << "Your gold: " << player.get_gold() << "\n\n";
-        cout << "1. Health potion (+50 HP) - 30 gold\n";
-        cout << "2. Weapon upgrade (+5 damage) - 100 gold\n";
-        cout << "3. Increase max HP (+20 HP) - 100 gold\n";
-        cout << "0. Leave shop\n";
-        cout << "\nChoose: ";
+        cout << "Ваше золото: " << player.get_gold() << "\n\n";
+        cout << "1. Зелье здоровья (+30 ОЗ) — 30 золота\n";
+        cout << "2. Улучшение оружия (+5 урона) — 100 золота\n";
+        cout << "3. Увеличить максимум здоровья (+20 ОЗ) — 100 золота\n";
+        cout << "0. Покинуть магазин\n";
+        cout << "\nВыберите действие: ";
         char choice = _getch();
         if (choice == '0') {
             break;
         }
         if (choice == '1') {
             if (player.gold_to_traid(30)) {
-                player.heal(50);
+                player.heal(30);
                 player.addgold(-30);
-                cout << "\nYou bought a health potion!\n";
+                cout << "\nВы купили зелье здоровья!\n";
             }
             else {
-                cout << "\nNot enough gold!\n";
+                cout << "\nНедостаточно золота!\n";
             }
         }
         else if (choice == '2') {
             if (player.gold_to_traid(100)) {
                 player.damage_plus(5);
                 player.addgold(-100);
-                cout << "\nYour weapon is stronger now!\n";
+                cout << "\nВаше оружие стало сильнее!\n";
             }
             else {
-                cout << "\nNot enough gold!\n";
+                cout << "\nНедостаточно золота!\n";
             }
         }
         else if (choice == '3') {
             if (player.gold_to_traid(100)) {
                 player.maxhp_plus(20);
                 player.addgold(-100);
-                cout << "\nYour maximum HP increased!\n";
+                cout << "\nМаксимум здоровья увеличен!\n";
             }
             else {
-                cout << "\nNot enough gold!\n";
+                cout << "\nНедостаточно золота!\n";
             }
         }
         else {
@@ -281,6 +276,7 @@ bool shop_near(const Player& player, const vector<string>& map) {
 }
 
 
+// взаимодействие
 void interact(Player& player, vector<string>& map, const vector<Enemy>& enemies) {
     if (shop_near(player, map)) {
         shop(player);
@@ -416,7 +412,7 @@ void dialog() {
 
         cout << "\n";
         cout << "============================================\n";
-        cout << "              ??? APPEARED\n";
+        cout << "              ПОЯВИЛСЯ НЕИЗВЕСТНЫЙ ПРОТИВНИК\n";
         cout << "============================================\n\n";
 
         cout << "              .-=========-.\n";
@@ -440,13 +436,12 @@ void dialog() {
             set_сolor(11);
         }
 
-        cout << " SANS:\n\n";
+        cout << " САНС:\n\n";
         cout << " " << d[i] << "\n\n";
 
         set_сolor(7);
         cout << " Нажми любую клавишу для продолжения...";
 
-        // Голос запускается при каждой новой реплике
         stopSansVoice();
         playSansVoice();
 
@@ -458,19 +453,47 @@ void dialog() {
     system("cls");
     set_сolor(14);
 
-    cout << "          FINAL BATTLE IS STARTING!\n";
+    cout << "          НАЧИНАЕТСЯ ФИНАЛЬНАЯ БИТВА!\n";
 
     set_сolor(7);
-    cout << "\nPress any key to fight";
+    cout << "\nНажмите любую клавишу, чтобы начать бой";
     _getch();
 
     playMusic("music/boss.mp3");
 }
 
+string enemy_name_ru(const string& name) {
+    if (name == "Goblin") return "Гоблин";
+    if (name == "Goblin Warrior") return "Гоблин-воин";
+    if (name == "Skeleton") return "Скелет";
+    if (name == "Strong Skeleton") return "Сильный скелет";
+    if (name == "Skeleton Warrior") return "Скелет-воин";
+    if (name == "DARK LORD") return "ТЁМНЫЙ ВЛАДЫКА";
+    if (name == "Sans") return "Санс";
+    return name;
+}
+
+// Экран победы
+void Victory() {
+    system("cls");
+    set_сolor(14);
+    playMusic("music/victory.mp3");
+    cout << "\n";
+    cout << "               Победа!\n";
+
+
+    set_сolor(7);
+
+    cout << "\nВы победили финального босса!\n";
+    cout << "Подземелье наконец-то свободно!\n";
+     
+    cout << "\nНажмите любую клавишу для выхода...";
+    _getch();
+}
+
 int battle(Player& player, Enemy& enemy) {
 
-    bool boss = enemy.get_name() == "DARK LORD" ||
-        enemy.get_name() == "Sans";
+    bool boss = enemy.get_name() == "DARK LORD" || enemy.get_name() == "Sans";
 
     if (boss) {
         playMusic("music/boss.mp3");
@@ -484,22 +507,22 @@ int battle(Player& player, Enemy& enemy) {
         system("cls");
 
         cout << "                                                \n";
-        cout << "                    BATTLE\n";
+        cout << "                    БИТВА\n";
         cout << "                                                \n\n";
         vector<string> art = art_enemy(enemy);
         vector<string> info = {
-            "ENEMY: " + enemy.get_name(),
-            "Enemy HP: " + to_string(enemy.get_hp()),
+            "ВРАГ: " + enemy_name_ru(enemy.get_name()),
+            "Здоровье врага: " + to_string(enemy.get_hp()),
             "",
-            "PLAYER",
-            "Your HP: " + to_string(player.get_hp()) + "/" + to_string(player.get_maxhp()),
-            "Damage: " + to_string(player.get_damage()),
+            "ИГРОК",
+            "Ваше здоровье: " + to_string(player.get_hp()) + "/" + to_string(player.get_maxhp()),
+            "Урон: " + to_string(player.get_damage()),
             "",
-            "Choose your action:",
+            "Выберите действие:",
             "",
-            "1. Attack",
+            "1. Атаковать",
             "",
-            "2. Run away",
+            "2. Сбежать",
             "",
             ""
         };
@@ -525,29 +548,38 @@ int battle(Player& player, Enemy& enemy) {
 
             enemy.take_damage(damage);
 
-            cout << "\nYou dealt " << damage << " damage!\n";
+            cout << "\nВы нанесли " << damage << " урона!\n";
             if (enemy.get_hp() <= 0) {
-                cout << "\nEnemy defeated!\n";
+                cout << "\nВраг побеждён!\n";
                 player.addgold(30);
                 player.addexp(50);
-                cout << "\nYou received 30 gold!\n";
-                cout << "You received 50 EXP!\n";
+
+                cout << "\nВы получили 30 золота!\n";
+                cout << "Вы получили 50 опыта!\n";
+
                 cout << "\nНажмите любую кнопку...";
                 _getch();
+
+                if (boss) {
+                    stopMusic();
+                    Victory();
+                    return 2;
+                }
+
                 return 1;
             }
             int enemyDamage = enemy.get_damage();
             if (rand() % 100 < 15) {
                 enemyDamage *= 2;
                 set_сolor(12);
-                cout << "\nENEMY CRITICAL HIT!\n";
+                cout << "\nВРАГ НАНЁС КРИТИЧЕСКИЙ УДАР!\n";
                 set_сolor(7);
             }
 
             player.take_damage(enemyDamage);
 
-            cout << "\nEnemy dealt "
-                << enemyDamage << " damage!\n";
+            cout << "\nВраг нанёс вам "
+                << enemyDamage << " урона!\n";
 
             if (player.get_hp() <= 0) {
                 return -1;
@@ -560,12 +592,12 @@ int battle(Player& player, Enemy& enemy) {
         else if (choice == '2') {
 
             if (boss) {
-                cout << "\nYou cannot escape from the final boss!\n";
+                cout << "\nОт финального босса нельзя сбежать!\n";
                 cout << "\nНажмите любую кнопку...";
                 _getch();
             }
             else {
-                cout << "\nYou escaped!\n";
+                cout << "\nВы сбежали!\n";
                 cout << "\nНажмите любую кнопку...";
                 _getch();
                 return 0;
@@ -580,37 +612,21 @@ void game_over() {
     set_сolor(12);
 
     cout << "\n";
-    cout << "               GAME OVER\n";
+    cout << "               ИГРА ОКОНЧЕНА\n";
 
     set_сolor(7);
 
-    cout << "\nYou have been defeated...\n";
+    cout << "\nВы потерпели поражение...\n";
     _getch();
 }
 
-// Экран победы
-void victory() {
-    system("cls");
-    set_сolor(14);
-    cout << "\n";
-    cout << "               VICTORY!\n";
-
-
-    set_сolor(7);
-
-    cout << "\nYou defeated the final boss!\n";
-    cout << "The dungeon is finally free!\n";
-
-    cout << "\nPress any key to exit...";
-    _getch();
-}
 
 int main() {
     setlocale(LC_ALL, "RU");
     srand((unsigned int)time(0));
     Player player(2, 2);
-    playMusic("music/grany.mp3");
-    for (int levelNumber = 3; levelNumber <= 7; levelNumber++) {
+    playMusic("music/background.mp3");
+    for (int levelNumber = 7; levelNumber <= 7; levelNumber++) {
         Level currentLevel = get_level(levelNumber);
         vector<string> map = currentLevel.map;
         vector<Enemy> enemies = currentLevel.enemies;
@@ -628,11 +644,11 @@ int main() {
                 return 0;
             }
             char command = _getch();
-            if (command == 'q' || command == 'Q') {
+            if (command == 'q' || command == 'Q' || command == 0xc9) {
                 stopMusic();
                 return 0;
             }
-            if (command == 'e' || command == 'E') {
+            if (command == 'e' || command == 'E' || command == 0xa5) {
                 interact(player, map, enemies);
                 cout << "\nНажмите любую кнопку...";
                 _getch();
@@ -647,10 +663,10 @@ int main() {
             int py = player.get_y();
 
             if (map[py][px] == 'H') {
-                player.heal(50);
+                player.heal(30);
                 map[py][px] = ' ';
                 system("cls");
-                cout << "You restored 50 HP!\n";
+                cout << "Вы восстановили 30 HP!\n";
                 cout << "\nНажмите любую кнопку...";
                 _getch();
             }
@@ -663,7 +679,10 @@ int main() {
                     player.get_y() == enemies[i].get_y()) {
                     fought = true;
                     int res = battle(player, enemies[i]);
-                    playMusic("music/grany.mp3");
+                    if (res == 2) {
+                        return 0;
+                    }
+                    playMusic("music/background.mp3");
                     if (res == 0) {
                         player.new_position(old_x, old_y);
                     }
@@ -701,16 +720,17 @@ int main() {
         }
         if (levelNumber == 7) {
             stopMusic();
-            victory();
+
+            Victory();
             return 0;
         }
         system("cls");
         cout << "========================================\n";
-        cout << "             LEVEL COMPLETED!\n";
+        cout << "             УРОВЕНЬ ПРОЙДЕН!\n";
         cout << "========================================\n";
 
-        cout << "\nYou completed level " << levelNumber << "!\n";
-        cout << "\nPress any key to continue...";
+        cout << "\nВы прошли уровень " << levelNumber << "!\n";
+        cout << "\nНажмите любую клавишу, чтобы продолжить...";
         _getch();
     }
 

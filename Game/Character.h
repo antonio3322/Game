@@ -2,10 +2,10 @@
 
 class Character {
 protected:
-	int x;
-	int y;
-	int hp;
-	int maxhp;
+	int _x;
+	int _y;
+	int _hp;
+	int _maxhp;
 public:
 	int get_maxhp() const;
 	Character(int start_x, int start_y, int health);

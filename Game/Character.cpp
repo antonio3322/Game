@@ -1,23 +1,23 @@
 #include "Character.h"
 
 Character::Character(int start_x, int start_y, int health) {
-	x = start_x;
-	y = start_y;
-	hp = health;
-	maxhp = health;
+	_x = start_x;
+	_y = start_y;
+	_hp = health;
+	_maxhp = health;
 }
 
 int Character::get_maxhp() const {
-	return maxhp;
+	return _maxhp;
 }
 int Character::get_hp() const {
-	return hp;
+	return _hp;
 }
 int Character::get_x() const {
-	return x;
+	return _x;
 }
 int Character::get_y() const {
-	return y;
+	return _y;
 }
 Character::~Character() {
 }

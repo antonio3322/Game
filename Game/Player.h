@@ -8,11 +8,11 @@ using namespace std;
 
 class Player : public Character {
 private:
-	int gold;
-	int exp;
-	int level;
-	int damage;
-	int exp_newlevel;
+	int _gold;
+	int _exp;
+	int _level;
+	int _damage;
+	int _exp_newlevel;
 public:
 	Player(int start_x, int start_y);
 	char getsymbol() const override;

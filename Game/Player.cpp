@@ -4,11 +4,11 @@
 using namespace std;
 
 Player::Player(int start_x, int start_y) : Character(start_x, start_y, 100) {
-	gold = 0;
-	level = 1;
-	exp = 0;
-	damage = 15;
-	exp_newlevel = 100;
+	_gold = 0;
+	_level = 1;
+	_exp = 0;
+	_damage = 85;
+	_exp_newlevel = 100;
 }
 
 char Player::getsymbol() const {
@@ -16,104 +16,99 @@ char Player::getsymbol() const {
 }
 
 void Player::move(char c, const vector<string>& map) {
-	int new_x = x;
-	int new_y = y;
-	if (c == 'W' || c == 'w') {
+	int new_x = _x;
+	int new_y = _y;
+
+	if (c == 'W' || c == 'w' || c == 'Ц' || c == 'ц') {
 		new_y--;
 	}
-	else if (c == 'S' || c == 's') {
+	else if (c == 'S' || c == 's' || c == 'Ы' || c == 'ы') {
 		new_y++;
 	}
-	else if (c == 'A' || c == 'a') {
+	else if (c == 'A' || c == 'a' || c == 'Ф' || c == 'ф') {
 		new_x--;
 	}
-	else if (c == 'D' || c == 'd') {
+	else if (c == 'D' || c == 'd' || c == 'В' || c == 'в') {
 		new_x++;
 	}
 
-	// проверка границ
-	if (new_y < 0 || new_y >= (int)map.size()) {
-		return;
-	}
-	if (new_x < 0 || new_x >= (int)map[new_y].size()) {
-		return;
-	}
-	if (map[new_y][new_x] == '#' || map[new_y][new_x] == '~') {
-		return;
-	}
+	if (new_y < 0 || new_y >= (int)map.size()) return;
+	if (new_x < 0 || new_x >= (int)map[new_y].size()) return;
 
-	x = new_x;
-	y = new_y;
+	if (map[new_y][new_x] == '#' || map[new_y][new_x] == '~') return;
+
+	_x = new_x;
+	_y = new_y;
 }
 
 void Player::new_position(int new_x, int new_y) {
-	x = new_x;
-	y = new_y;
+	_x = new_x;
+	_y = new_y;
 }
 
 void Player::addgold(int n) {
-	gold += n;
+	_gold += n;
 }
 
 void Player::addexp(int n) {
-	exp += n;
-	if (exp >= exp_newlevel) {
-		exp -= exp_newlevel;
-		level++;
-		maxhp += 20;
-		damage += 5;
-		hp = maxhp;
-		exp_newlevel += 50;
-		cout << "       LEVEL UP!\n";
+	_exp += n;
+	if (_exp >= _exp_newlevel) {
+		_exp -= _exp_newlevel;
+		_level++;
+		_maxhp += 20;
+		_damage += 5;
+		_hp = _maxhp;
+		_exp_newlevel += 50;
+		cout << "       level UP!\n";
 		cout << "================================\n";
-		cout << "Your level: " << level << endl;
+		cout << "Your level: " << _level << endl;
 	}
 }
 
 void Player::heal(int n) {
-	hp += n;
-	if (hp > maxhp) {
-		hp = maxhp;
+	_hp += n;
+	if (_hp > _maxhp) {
+		_hp = _maxhp;
 	}
 }
 
 void Player::take_damage(int n) {
-	hp -= n;
-	if (hp < 0) {
-		hp = 0;
+	_hp -= n;
+	if (_hp < 0) {
+		_hp = 0;
 	}
 }
 
 int Player::get_gold() const {
-	return gold;
+	return _gold;
 }
 int Player::get_level() const {
-	return level;
+	return _level;
 }
 int Player::get_exp() const {
-	return exp;
+	return _exp;
 }
 int Player::get_damage() const {
-	return damage;
+	return _damage;
 }
 int Player::get_maxhp() const {
-	return maxhp;
+	return _maxhp;
 }
 int Player::get_exp_newlevel() const {
-	return exp_newlevel;
+	return _exp_newlevel;
 }
 
 bool Player::gold_to_traid(int n) {
-	if (gold < n) {
+	if (_gold < n) {
 		return false;
 	}
 	return true;
 }
 
 void Player::damage_plus(int n) {
-	damage += n;
+	_damage += n;
 }
 void Player::maxhp_plus(int n) {
-	maxhp += n;
-	hp += n;
+	_maxhp += n;
+	_hp += n;
 }

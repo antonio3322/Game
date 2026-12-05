@@ -21,8 +21,8 @@ string Enemy::get_name() const {
 }
 
 void Enemy::take_damage(int n) {
-	hp -= n;
-	if (hp < 0) {
-		hp = 0;
+	_hp -= n;
+	if (_hp < 0) {
+		_hp = 0;
 	}
 }
